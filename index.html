@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Credit Card Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one phone-width column, five views switched by a bottom bar; diagrams sit on the page, not in boxes */
+  --bg:#F4F5FA;--surface:#FFFFFF;--ink:#141A33;--muted:#5A6283;--line:#DADDEB;--track:#E6E8F2;
+  --accent:#3B36C9;--accent-soft:#E7E6FA;--good:#0B7A43;--warn:#9A5600;--bad:#B93229;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;
+  --display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0F1326;--surface:#181D36;--ink:#ECEEF8;--muted:#9AA2C4;--line:#2B3256;--track:#252B4A;
+  --accent:#A19EFF;--accent-soft:#272A5C;--good:#3DC98A;--warn:#F0A63A;--bad:#FF7B70;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0F1326;--surface:#181D36;--ink:#ECEEF8;--muted:#9AA2C4;--line:#2B3256;--track:#252B4A;
+  --accent:#A19EFF;--accent-soft:#272A5C;--good:#3DC98A;--warn:#F0A63A;--bad:#FF7B70;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;padding-bottom:76px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:20px;font-weight:700;white-space:nowrap}
+h2{font-size:22px;font-weight:700;line-height:1.15}
+h3{font-size:13px;font-weight:500;font-family:var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:14px 16px 10px;max-width:760px;margin:0 auto}
+.top small{color:var(--muted);font-size:12px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+.view{display:none}.view.on{display:block}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0;padding-top:8px}
+.lead{color:var(--muted);margin-top:4px;max-width:60ch}
+.gap{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs a{flex:1;max-width:152px;text-align:center;padding:9px 2px 10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--accent);font-weight:600}
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+/* converter */
+.eq{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 10px;align-items:end}
+.fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.fld input,.sel{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 11px;font-size:17px;font-weight:600;min-width:0}
+.sel{font-size:15px;font-weight:500;appearance:auto}
+.eq .mid{padding-bottom:11px;color:var(--muted);font-size:13px}
+.flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;gap:4px;margin-top:4px}
+.flow div{text-align:center}
+.flow b{display:block;font-family:var(--display);font-size:22px;line-height:1.1}
+.flow span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.flow i{font-style:normal;color:var(--muted);text-align:center}
+.flow .res b{color:var(--accent);font-size:30px}
+.note100{display:flex;gap:14px;align-items:center}
+.note100 svg{flex:none;width:132px;height:132px}
+.note100 p{font-size:14px}
+.note100 strong{font-family:var(--display);font-size:19px}
+.cell{fill:var(--track)}.cell.f{fill:var(--accent)}
+/* bars */
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;gap:8px;align-items:center;font-size:13.5px}
+.row .lab{overflow-wrap:anywhere;line-height:1.25}
+.row .lab small{display:block;color:var(--muted);font-size:11.5px}
+.row .val{font-weight:600;min-width:52px;text-align:right}
+.trk{height:10px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.trk>i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+.trk>i.lost{background:repeating-linear-gradient(135deg,var(--bad) 0 3px,transparent 3px 6px);border-radius:0}
+.trk>i.zero{background:transparent;min-width:0}
+.grp{margin-top:14px}
+.grp>h3{margin-bottom:8px}
+/* triple bars */
+.tri{display:grid;grid-template-columns:minmax(0,30%) 1fr;gap:8px;align-items:center;font-size:13px}
+.tri .b3{display:flex;flex-direction:column;gap:2px}
+.tri .b3 div{display:grid;grid-template-columns:1fr 50px;gap:6px;align-items:center}
+.tri .trk{height:7px}
+.tri .v{font-size:12px;text-align:right;color:var(--muted)}
+.tri .v.win{color:var(--ink);font-weight:600}
+.k1{background:var(--s1)!important}.k2{background:var(--s2)!important}.k3{background:var(--s3)!important}.k4{background:var(--s4)!important}.k5{background:var(--s5)!important}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff!important;font-size:12px!important;font-weight:700;flex:none}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.legend div{display:flex;gap:8px;align-items:center}
+/* card list */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tools .wide{grid-column:1/-1}
+.count{color:var(--muted);font-size:13px;margin:12px 0 4px}
+.clist{display:flex;flex-direction:column}
+.crow{border-top:1px solid var(--line)}
+.crow>button{width:100%;background:none;border:0;text-align:left;padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.crow .nm{font-weight:600;font-size:15px;line-height:1.2}
+.crow .sub{color:var(--muted);font-size:12.5px}
+.crow .rt{text-align:right;font-weight:600;font-size:15px}
+.crow .rt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.crow .mini{grid-column:1/-1}
+.crow .mini .trk{height:6px}
+.crow .mini .top{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);padding:0;margin:0}
+.det{padding:4px 0 16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin:6px 0 4px}
+.facts div{font-size:13px;line-height:1.25}
+.facts b{display:block;font-size:15px}
+.facts span{color:var(--muted);font-size:11.5px}
+.earn{font-size:13.5px;color:var(--muted);margin:2px 0 4px}
+.pill{display:inline-flex;gap:5px;align-items:center;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);max-width:100%}
+.pill.good{color:var(--good);border-color:var(--good)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+.vd{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;vertical-align:middle;margin-bottom:2px}
+.vd.v{background:currentColor}.vd.p{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+details{border-top:1px solid var(--line)}
+details>summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:500;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:'+';color:var(--accent);font-size:20px;line-height:1;font-weight:400;flex:none}
+details[open]>summary::after{content:'–'}
+details>.in{padding:0 0 12px;font-size:14px;color:var(--muted)}
+details>.in p+p{margin-top:6px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--accent)}
+/* sliders */
+.sl{display:grid;grid-template-columns:1fr 104px;gap:2px 10px;align-items:center;padding:7px 0}
+.sl label{font-size:14px;grid-column:1/-1;display:flex;justify-content:space-between}
+.sl input[type=range]{width:100%;accent-color:var(--accent);margin:0;height:28px}
+.sl input[type=number]{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;font-size:14px;font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:14px}
+.total b{font-family:var(--display);font-size:24px}
+/* results */
+.set{padding:14px 0;border-top:1px solid var(--line)}
+.set:first-child{border-top:0}
+.set .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.set .hd b{font-family:var(--display);font-size:24px;white-space:nowrap}
+.set .hd span{color:var(--muted);font-size:13px}
+.stack{display:flex;height:14px;gap:2px;margin:8px 0;border-radius:4px;overflow:hidden}
+.stack i{display:block;min-width:3px}
+.names{display:flex;flex-direction:column;gap:5px;font-size:14px}
+.names>div{display:flex;gap:8px;align-items:center}
+.names>div>span:last-child{color:var(--muted);margin-left:auto;white-space:nowrap;font-size:13px}
+.names>div>div{min-width:0}
+svg.route{width:100%;height:auto;display:block;margin-top:8px}
+svg.route text{font-family:var(--body);font-size:12px;fill:var(--ink)}
+svg.route text.m{fill:var(--muted);font-size:10.5px}
+svg.route circle.n{fill:var(--muted)}
+.ladder{position:relative;margin-top:12px;padding-left:22px}
+.ladder::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--accent),var(--s2))}
+.ladder details{position:relative;border:0}
+.ladder details::before{content:'';position:absolute;left:-21px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
+.foot{color:var(--muted);font-size:12.5px;padding:18px 0 8px;border-top:1px solid var(--line);margin-top:8px}
+.empty{color:var(--muted);padding:18px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t td,table.t th{padding:5px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.t td:last-child,table.t th:last-child{text-align:right;white-space:nowrap}
+@media (min-width:620px){body{font-size:16px}.row{grid-template-columns:minmax(0,32%) 1fr auto}.facts{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:no-preference){.trk>i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="top"><h1>India Credit Card Desk</h1><small id="asof">152 cards · checked 26 Nov 2026</small></header>
+<main>
+  <div class="view" id="v-learn"></div>
+  <div class="view" id="v-cards"></div>
+  <div class="view" id="v-compare"></div>
+  <div class="view" id="v-choose"></div>
+  <div class="view" id="v-wallet"></div>
+  <p class="foot">Rates are worked out at the point value shown on each card and are estimates. Banks change terms often. Check the bank's own page before you apply or move spending. This is information, not financial advice.</p>
+</main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M7.5 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM16.5 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Points to %</a>
+  <a href="#cards" data-v="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h3"/></svg>All cards</a>
+  <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Compare 3</a>
+  <a href="#choose" data-v="choose"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Choose</a>
+  <a href="#wallet" data-v="wallet"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5Z"/><path d="M16 13.5h.5"/></svg>My wallet</a>
+</nav>
+<script src="cards.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
